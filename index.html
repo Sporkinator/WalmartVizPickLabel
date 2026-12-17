@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0050)https://sporkinator.github.io/WalmartVizPickLabel/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>VizPick Marker Gen</title>
+<title>VizPick Label Image Generator</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; font-family: system-ui, sans-serif; background: #121212; color: #fff; display: flex; flex-direction: column; height: 100dvh; }
@@ -21,7 +21,7 @@
 <body>
   <div id="card">
     <canvas id="cv" width="460" height="220"></canvas>
-    <div id="meta"></div>
+    <div id="meta">ID: 630580  (615 | 820)</div>
   </div>
   <div id="display">630580</div>
   <div id="keypad">
@@ -79,6 +79,22 @@ function press(d) { if (val.length < 7) { val += d; render(); } }
 function bksp() { val = val.slice(0, -1); render(); }
 function clr() { val = ""; render(); }
 render();
+
+document.addEventListener("keydown", (e) => {
+  // Ignore Ctrl/Alt/Meta shortcuts (like Ctrl+R, Ctrl+C, Alt+Tab)
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+  if (e.key >= "0" && e.key <= "9") {
+    press(e.key);
+  } else if (e.key === "Backspace") {
+    e.preventDefault();
+    bksp();
+  } else if (e.key === "Escape" || e.key === "Delete") {
+    clr();
+  }
+});
+
+
 </script>
-</body>
-</html>
+
+</body></html>
